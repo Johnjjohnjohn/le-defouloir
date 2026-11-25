@@ -141,6 +141,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline
 .lvl small{font-size:13px;font-weight:800;color:var(--ink-soft)}
 .lvl .rec{font-size:12px;font-weight:800;color:var(--red)}
 .big.alt{background:var(--yellow);color:var(--ink)}
+.weps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:360px}
+.wep{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;min-width:0}
+.wep svg{width:48px;height:28px}
+.wep svg *{stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round}
+.wep b{font-family:var(--display);font-size:clamp(13px,3.9vw,17px);letter-spacing:.02em;font-weight:400;line-height:1;max-width:100%;hyphens:auto}
+.wep small{font-size:10px;font-weight:800;color:var(--ink-soft);line-height:1.15}
+.wep[aria-pressed="true"]{background:var(--yellow);transform:translateY(-2px)}
 #bbNewRec{font-family:var(--display);font-size:24px;color:var(--yellow);letter-spacing:.04em}
 </style>
 </head>
@@ -211,6 +218,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline
         <button class="big" id="all" data-i18n="all"></button>
         <button class="big alt" id="bbOpen" data-i18n="bbBtn"></button>
         <button class="link" id="chgMood" data-i18n="chgMood"></button>
+        <button class="link" id="rosterHome" data-i18n="home"></button>
         <label class="langpick"><span data-i18n="lang">Langue</span><select class="lang-select"></select></label>
         <div class="adbox" data-ad="roster" hidden><small data-i18n="ad">Publicité</small><ins class="adsbygoogle" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
       </div>
@@ -252,6 +260,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline
       <button class="btn ghost" id="again" data-i18n="again"></button>
       <button class="btn ghost" id="toRoster" data-i18n="toRoster"></button>
     </div>
+    <div class="after">
+      <button class="btn" id="toBB" data-i18n="bbBtn"></button>
+      <button class="btn ghost" id="toHome" data-i18n="home"></button>
+    </div>
     <div class="adbox" data-ad="end" hidden><small data-i18n="ad">Publicité</small><ins class="adsbygoogle" data-ad-format="auto" data-full-width-responsive="true"></ins></div>
   </section>
   <section class="screen" id="scr-bb" hidden>
@@ -260,6 +272,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline
       <div class="bbpanel" id="bbMenu">
         <h2 data-i18n="bbTitle"></h2>
         <p class="hint" data-i18n="bbHint"></p>
+        <h3 data-i18n="wPick"></h3>
+        <div class="weps">
+          <button class="wep" data-wep="rev" aria-pressed="false"><svg viewBox="0 0 48 28"><path class="ic-ink" d="M14 6h32v6H24v3h-6l-2 11H8l3-14z"/><rect class="ic-paper" x="16" y="5" width="9" height="9" rx="3"/><path d="M18 15c0 4 3 5 5 3" fill="none"/></svg><b data-i18n="wRev"></b><small data-i18n="wRevS"></small></button>
+          <button class="wep" data-wep="sg" aria-pressed="false"><svg viewBox="0 0 48 28"><path class="ic-red" d="M1 13l15-4v8L4 22z"/><rect class="ic-ink" x="15" y="8" width="32" height="4"/><rect class="ic-paper" x="24" y="12.5" width="13" height="4.5" rx="1.5"/></svg><b data-i18n="wSg"></b><small data-i18n="wSgS"></small></button>
+          <button class="wep" data-wep="mg" aria-pressed="false"><svg viewBox="0 0 48 28"><path class="ic-ink" d="M2 9h10v6H4z"/><rect class="ic-ink" x="11" y="6" width="21" height="10" rx="2"/><rect class="ic-ink" x="31" y="9" width="16" height="3"/><rect class="ic-red" x="17" y="16" width="6" height="9"/><path d="M36 12l-3 13M38 12l3 13" fill="none"/></svg><b data-i18n="wMg"></b><small data-i18n="wMgS"></small></button>
+        </div>
         <button class="lvl" id="bbL1"><b data-i18n="bbL1"></b><small data-i18n="bbL1s"></small><span class="rec" id="bbR1"></span></button>
         <button class="lvl" id="bbL2"><b data-i18n="bbL2"></b><small data-i18n="bbL2s"></small><span class="rec" id="bbR2"></span></button>
       </div>
@@ -878,6 +896,34 @@ const BB_TXT = {
   hu: ["Zúzd szét a reklámokat!", "Zúzd szét a reklámokat", "A várost elárasztották a reklámok. Célozz, lőj és takaríts!", "1. szint", "Álló plakátok", "2. szint", "Korongvadászat: repülő reklámok", "Pont", "Rekord", n => `${n} reklám szétlőve!`, "Következő szint", "Vissza", "Szintek", "TŰZ!", "Új rekord!"]
 };
 for (const [code, d] of Object.entries(I18N)) { const tx = BB_TXT[code] || BB_TXT.en; BB_KEYS.forEach((k, i) => { d.ui[k] = tx[i]; }); }
+/* textes : choix de l'arme et bouton « Accueil » */
+const BB_KEYS2 = ['wPick', 'wRev', 'wRevS', 'wSg', 'wSgS', 'wMg', 'wMgS', 'home'];
+const BB_TXT2 = {
+  fr: ["Choisis ton arme", "Revolver", "Calme et précis", "Fusil à pompe", "2 coups suffisent", "Mitrailleuse", "Ça arrose ! Plus de pubs", "Accueil"],
+  en: ["Pick your weapon", "Revolver", "Calm and precise", "Shotgun", "2 shots will do", "Machine gun", "Spray away! More ads", "Home"],
+  es: ["Elige tu arma", "Revólver", "Tranquilo y preciso", "Escopeta", "Bastan 2 tiros", "Ametralladora", "¡A discreción! Más anuncios", "Inicio"],
+  de: ["Wähle deine Waffe", "Revolver", "Ruhig und präzise", "Pumpgun", "2 Schüsse reichen", "Maschinengewehr", "Dauerfeuer! Mehr Werbung", "Start"],
+  it: ["Scegli la tua arma", "Revolver", "Calmo e preciso", "Fucile a pompa", "Bastano 2 colpi", "Mitragliatrice", "Raffica! Più pubblicità", "Home"],
+  pt: ["Escolha sua arma", "Revólver", "Calmo e preciso", "Espingarda", "2 tiros bastam", "Metralhadora", "Rajada! Mais anúncios", "Início"],
+  ja: ["武器を選ぼう", "リボルバー", "冷静で正確", "ショットガン", "2発で破壊", "マシンガン", "撃ちまくれ！広告も増量", "ホーム"],
+  ko: ["무기를 고르세요", "리볼버", "침착하고 정확하게", "산탄총", "2발이면 충분", "기관총", "마구 쏴라! 광고 더 많이", "홈"],
+  zh: ["选择你的武器", "左轮手枪", "沉着精准", "霰弹枪", "两枪搞定", "机关枪", "尽情扫射！广告更多", "首页"],
+  hi: ["अपना हथियार चुनो", "रिवॉल्वर", "शांत और सटीक", "शॉटगन", "2 गोलियाँ काफ़ी", "मशीन गन", "जमकर फ़ायर! ज़्यादा विज्ञापन", "होम"],
+  id: ["Pilih senjatamu", "Revolver", "Tenang dan tepat", "Senapan pompa", "Cukup 2 tembakan", "Senapan mesin", "Berondong! Lebih banyak iklan", "Beranda"],
+  vi: ["Chọn vũ khí", "Súng lục", "Bình tĩnh và chính xác", "Súng shotgun", "2 phát là xong", "Súng máy", "Xả đạn! Nhiều quảng cáo hơn", "Trang chủ"],
+  th: ["เลือกอาวุธ", "ปืนลูกโม่", "ใจเย็นและแม่นยำ", "ปืนลูกซอง", "2 นัดก็พอ", "ปืนกล", "กระหน่ำยิง! โฆษณามากขึ้น", "หน้าแรก"],
+  nl: ["Kies je wapen", "Revolver", "Rustig en precies", "Pompgeweer", "2 schoten is genoeg", "Machinegeweer", "Losbranden! Meer reclame", "Start"],
+  pl: ["Wybierz broń", "Rewolwer", "Spokojnie i precyzyjnie", "Strzelba", "Wystarczą 2 strzały", "Karabin maszynowy", "Seria! Więcej reklam", "Start"],
+  ru: ["Выбери оружие", "Револьвер", "Спокойно и точно", "Дробовик", "Хватит 2 выстрелов", "Пулемёт", "Очередью! Больше рекламы", "Главная"],
+  uk: ["Обери зброю", "Револьвер", "Спокійно й точно", "Дробовик", "Вистачить 2 пострілів", "Кулемет", "Чергою! Більше реклами", "Головна"],
+  tr: ["Silahını seç", "Altıpatlar", "Sakin ve isabetli", "Pompalı tüfek", "2 atış yeter", "Makineli tüfek", "Tara! Daha çok reklam", "Ana sayfa"],
+  ro: ["Alege-ți arma", "Revolver", "Calm și precis", "Pușcă cu pompă", "Ajung 2 focuri", "Mitralieră", "Rafale! Mai multe reclame", "Acasă"],
+  sv: ["Välj ditt vapen", "Revolver", "Lugn och exakt", "Hagelgevär", "2 skott räcker", "Kulspruta", "Full eld! Mer reklam", "Start"],
+  el: ["Διάλεξε όπλο", "Περίστροφο", "Ήρεμα και με ακρίβεια", "Καραμπίνα", "Αρκούν 2 βολές", "Πολυβόλο", "Ριπές! Περισσότερες διαφημίσεις", "Αρχική"],
+  cs: ["Vyber si zbraň", "Revolver", "Klidně a přesně", "Brokovnice", "Stačí 2 rány", "Kulomet", "Kropení! Víc reklam", "Domů"],
+  hu: ["Válassz fegyvert", "Revolver", "Nyugodt és pontos", "Sörétes puska", "2 lövés elég", "Géppuska", "Sorozatlövés! Több reklám", "Főoldal"]
+};
+for (const [code, d] of Object.entries(I18N)) { const tx = BB_TXT2[code] || BB_TXT2.en; BB_KEYS2.forEach((k, i) => { d.ui[k] = tx[i]; }); }
 
 
 /* ---------- choix de la langue ---------- */
@@ -1011,7 +1057,17 @@ const sfx = (() => {
     tink() { tone(1500, 1100, .08, .18, 'triangle'); },
     crash() { noise(.45, 4200, .7, .7, 'highpass'); for (let i = 0; i < 4; i++) setTimeout(() => tone(2000 + Math.random() * 2500, 1500, .12, .12, 'triangle'), i * 45); tone(140, 60, .2, .5); },
     pull() { tone(320, 640, .14, .18, 'square'); noise(.3, 500, 1, .35, 'bandpass', 1800); },
-    reload() { tone(700, 500, .05, .2, 'square'); setTimeout(() => tone(500, 900, .06, .2, 'square'), 90); }
+    reload() { tone(700, 500, .05, .2, 'square'); setTimeout(() => tone(500, 900, .06, .2, 'square'), 90); },
+    /* armes du « Casse les pubs » */
+    rev() { noise(.04, 5000, .7, 1.2, 'highpass'); noise(.4, 1800, .9, .9, 'bandpass', 450); tone(260, 70, .25, .9); tone(1250, 1180, .5, .05, 'triangle'); },
+    sg() { noise(.08, 4000, .6, 1.2, 'highpass'); noise(.7, 1100, .5, 1.5, 'lowpass', 80); tone(110, 30, .5, 1.3);
+      setTimeout(() => { noise(.06, 1900, 1.2, .7); setTimeout(() => noise(.08, 1100, 1.2, .8), 140); }, 380); },
+    mg() { noise(.06, 2700, .8, .9, 'lowpass', 500); tone(150, 60, .05, .55, 'square'); },
+    reloadW(w) {
+      if (w === 'rev') { for (let i = 0; i < 6; i++) setTimeout(() => tone(1900, 1700, .025, .14, 'square'), i * 90); setTimeout(() => { noise(.05, 1500, 1, .6); tone(500, 300, .06, .2, 'square'); }, 700); }
+      else if (w === 'sg') { setTimeout(() => noise(.05, 900, 1, .6), 250); setTimeout(() => noise(.05, 900, 1, .6), 550); }
+      else { for (let i = 0; i < 8; i++) setTimeout(() => noise(.03, 2500 + Math.random() * 1500, 1, .35), i * 70); setTimeout(() => { noise(.08, 1300, 1, .8); tone(300, 180, .08, .3, 'square'); }, 1100); }
+    }
   };
 })();
 
@@ -1570,6 +1626,9 @@ $('better').addEventListener('click', () => { $('feel').hidden = true; const m =
 $('still').addEventListener('click', () => { const i = MOODS.indexOf(mood); if (mood.level && mood.level < 4) mood = MOODS[i + 1]; openRoster(); });
 $('again').addEventListener('click', () => { sfx.ensure(); startFight(queue); });
 $('toRoster').addEventListener('click', openRoster);
+const goHome = () => { phase = 'menu'; attacks = []; bubble = null; $('ask').hidden = true; show('scr-title'); };
+$('toHome').addEventListener('click', goHome);
+$('rosterHome').addEventListener('click', goHome);
 
 /* ---------- coups ---------- */
 function strike(type, side) {
@@ -1990,6 +2049,16 @@ const bb = (() => {
   new ResizeObserver(fit).observe(cvb.parentElement);
 
   const DUR = 40, GROUND = 488;
+  /* armes : coups pour casser un panneau (niv. 1) / une pub volante (niv. 2), chargeur, cadence, rechargement */
+  const WEAPONS = {
+    rev: { board: 4, plate: 1, mag: 6, cd: .38, reload: 1.3, pellets: 1, spread: 0, margin: 0, pts: 1.5 },
+    sg: { board: 2, plate: 1, mag: 2, cd: .45, reload: 1.0, pellets: 7, spread: 22, margin: 2, pts: 1 },
+    mg: { board: 3, plate: 2, mag: 40, cd: .085, reload: 1.6, pellets: 1, spread: 11, margin: 6, pts: .8, auto: true, more: true }
+  };
+  const WKEY = 'defouloir-bb-weapon';
+  let weap = 'sg'; try { const sv = localStorage.getItem(WKEY); if (WEAPONS[sv]) weap = sv; } catch (e) {}
+  let firing = false, nextShot = 0;
+  const WP = () => WEAPONS[weap];
   const BEST_KEY = 'defouloir-bb-best';
   let best = {}; try { best = JSON.parse(localStorage.getItem(BEST_KEY) || '{}') || {}; } catch (e) {}
   const AD_TXT = ['-90%', 'PROMO', 'WOW!', 'NEW!', 'XXL', '2=1', 'TOP!', 'MEGA', '★★★★★', '9,99', 'BUY!', 'OK?', '$$$', 'CLICK!', 'FREE*', '-50%', 'GO!', 'SUPER'];
@@ -2016,7 +2085,7 @@ const bb = (() => {
 
   function resetLevel(lv) {
     level = lv; phase = 'ready'; ready = 0; tl = DUR; score = 0; broken = 0; combo = 0;
-    boards = []; plates = []; shards = []; fx = []; pops = []; ammo = 2; reloadAt = 0; nextLaunch = 1.9; volley = 0;
+    boards = []; plates = []; shards = []; fx = []; pops = []; ammo = WP().mag; reloadAt = 0; nextShot = 0; firing = false; nextLaunch = tc + 1.9; volley = 0;
     SLOTS.forEach(sl => { sl.next = tc + rand(1.5, 2.6); });
     $('bbMenu').hidden = true; $('bbEnd').hidden = true;
     sfx.ensure(); sfx.gong();
@@ -2024,40 +2093,57 @@ const bb = (() => {
   const progress = () => clamp(1 - tl / DUR);
 
   /* ----- tir ----- */
+  function tryShoot() {
+    if (phase !== 'play' || tc < nextShot) return;
+    if (reloadAt) { if (!WP().auto) sfx.click(); return; }
+    nextShot = tc + WP().cd; shoot(ptr.x, ptr.y);
+  }
   function shoot(px, py) {
-    if (phase !== 'play') return;
-    if (level === 2) {
-      if (ammo <= 0) { sfx.click(); return; }
-      ammo--; if (ammo === 0) reloadAt = tc + .75;
+    const W2 = WP();
+    ammo--; if (ammo <= 0) { reloadAt = tc + W2.reload; setTimeout(() => sfx.reloadW(weap), 250); }
+    sfx[weap]();
+    fx.push({ k: 'flash', x: px, y: py, t: 0, dur: weap === 'sg' ? .22 : .14, r: weap === 'sg' ? 1.8 : weap === 'mg' ? .7 : 1 });
+    const hitT = new Map();
+    for (let n = 0; n < W2.pellets; n++) {
+      const a = rand(0, TAU), d = W2.spread * Math.sqrt(Math.random()), off = !(n === 0 && weap !== 'mg');
+      const qx = px + (off ? Math.cos(a) * d : 0), qy = py + (off ? Math.sin(a) * d : 0);
+      if (W2.pellets > 1) fx.push({ k: 'pellet', x: qx, y: qy, t: 0, dur: .25 });
+      const tg = level === 1 ? hitBoard(qx, qy, W2.margin) : hitPlate(qx, qy, W2.margin + 6);
+      if (tg) { if (!hitT.has(tg.o)) hitT.set(tg.o, []); hitT.get(tg.o).push(tg); }
     }
-    sfx.shot();
-    fx.push({ k: 'flash', x: px, y: py, t: 0, dur: .18 });
-    let hit = false;
-    if (level === 1) {
-      for (let i = boards.length - 1; i >= 0 && !hit; i--) {
-        const b = boards[i]; if (b.dead || b.leave) continue;
-        const k = popK(b);
-        if (Math.abs(px - b.x) < b.w / 2 * k && Math.abs(py - b.y) < b.h / 2 * k) {
-          hit = true; b.holes.push({ x: px - b.x, y: py - b.y, r: rand(4, 6), a: rand(0, TAU) });
-          b.hp--; b.wv += (px - b.x) * .02; combo++;
-          if (b.hp <= 0) { b.dead = true; breakIt(b.x, b.y, b.w, b.h, b.rot, b.ad, b.ad.gold ? 40 : 10); b.slot.next = tc + rand(.4, 1.3); }
-          else sfx.tink();
-        }
-      }
-    } else {
-      for (let i = plates.length - 1; i >= 0 && !hit; i--) {
-        const p = plates[i]; if (p.dead) continue;
-        const dx = px - p.x, dy = py - p.y, ca = Math.cos(-p.rot), sa = Math.sin(-p.rot);
-        const lx = dx * ca - dy * sa, ly = dx * sa + dy * ca;
-        if (Math.abs(lx) < p.w / 2 + 9 && Math.abs(ly) < p.h / 2 + 9) {
-          hit = true; p.dead = true; combo++;
-          breakIt(p.x, p.y, p.w, p.h, p.rot, p.ad, p.ad.gold ? 40 : 15);
-          const mates = plates.filter(q => q.volley === p.volley);
-          if (mates.length > 1 && mates.every(q => q.dead)) { score += 25; pops.push({ txt: 'x2 +25', x: p.x, y: p.y - 40, t: 0, col: '#ff3d7f' }); }
-        }
+    if (!hitT.size) { combo = 0; return; }
+    for (const [o, hs] of hitT) {
+      combo++; o.hp--;
+      if (level === 1) {
+        for (const hh of hs) if (o.holes.length < 40) o.holes.push({ x: hh.lx, y: hh.ly, r: weap === 'rev' ? rand(5, 6.5) : rand(3, 4.5), a: rand(0, TAU) });
+        o.wv += hs[0].lx * .02;
+        if (o.hp <= 0) { o.dead = true; breakIt(o.x, o.y, o.w, o.h, o.rot, o.ad, Math.round((o.ad.gold ? 40 : 10) * W2.pts)); o.slot.next = tc + rand(.4, 1.3) * (W2.more ? .4 : 1); }
+        else sfx.tink();
+      } else {
+        o.flash = .12; o.vr += rand(-3, 3);
+        if (o.hp <= 0) {
+          o.dead = true; breakIt(o.x, o.y, o.w, o.h, o.rot, o.ad, Math.round((o.ad.gold ? 40 : 15) * W2.pts));
+          const mates = plates.filter(q => q.volley === o.volley);
+          if (mates.length > 1 && mates.every(q => q.dead)) { score += 25; pops.push({ txt: 'x' + mates.length + ' +25', x: o.x, y: o.y - 40, t: 0, col: '#ff3d7f' }); }
+        } else sfx.tink();
       }
     }
-    if (!hit) combo = 0;
+  }
+  function hitBoard(px, py, m) {
+    for (let i = boards.length - 1; i >= 0; i--) {
+      const b = boards[i]; if (b.dead || b.leave) continue;
+      const k = popK(b);
+      if (Math.abs(px - b.x) < b.w / 2 * k + m && Math.abs(py - b.y) < b.h / 2 * k + m) return { o: b, lx: clamp(px - b.x, -b.w / 2 + 4, b.w / 2 - 4), ly: clamp(py - b.y, -b.h / 2 + 4, b.h / 2 - 4) };
+    }
+    return null;
+  }
+  function hitPlate(px, py, m) {
+    for (let i = plates.length - 1; i >= 0; i--) {
+      const p = plates[i]; if (p.dead) continue;
+      const dx = px - p.x, dy = py - p.y, ca = Math.cos(-p.rot), sa = Math.sin(-p.rot);
+      if (Math.abs(dx * ca - dy * sa) < p.w / 2 + m && Math.abs(dx * sa + dy * ca) < p.h / 2 + m) return { o: p };
+    }
+    return null;
   }
   function breakIt(x, y, bw, bh, rot, ad, pts) {
     broken++; const bonus = Math.min(4, Math.floor(combo / 4)); const gain = pts + bonus * 5; score += gain;
@@ -2079,28 +2165,29 @@ const bb = (() => {
     if (phase === 'ready') { ready += dt; if (ready > 2.4) phase = 'play'; }
     if (phase === 'play') {
       tl -= dt; if (tl <= 0) { tl = 0; finish(); }
+      if (reloadAt && tc >= reloadAt) { ammo = WP().mag; reloadAt = 0; }
+      if (firing && WP().auto) tryShoot();
       if (level === 1) {
         for (const sl of SLOTS) {
           if (boards.some(b => b.slot === sl) || tc < sl.next) continue;
-          const gold = Math.random() < .07, hp = gold ? 6 : pick([2, 3, 3, 4]);
-          boards.push({ slot: sl, x: sl.x, y: sl.y, w: sl.w, h: sl.h, hp, born: tc, life: rand(4.5, 7) - progress() * 2, holes: [], rot: 0, wv: 0, ad: newAd(gold) });
+          const gold = Math.random() < .07, hp = WP().board * (gold ? 2 : 1);
+          boards.push({ slot: sl, x: sl.x, y: sl.y, w: sl.w, h: sl.h, hp, born: tc, life: (rand(4.5, 7) - progress() * 2) * (WP().board > 2 ? 1.25 : 1), holes: [], rot: 0, wv: 0, ad: newAd(gold) });
         }
         for (const b of boards) {
           spring(b, 'rot', 'wv', 0, 90, 7, dt);
-          if (!b.leave && !b.dead && tc - b.born > b.life) { b.leave = tc; b.slot.next = tc + rand(.3, 1); }
+          if (!b.leave && !b.dead && tc - b.born > b.life) { b.leave = tc; b.slot.next = tc + rand(.3, 1) * (WP().more ? .4 : 1); }
         }
         boards = boards.filter(b => !b.dead && !(b.leave && tc - b.leave > .25));
       } else {
-        if (reloadAt && tc >= reloadAt) { ammo = 2; reloadAt = 0; sfx.reload(); }
         if (tc >= nextLaunch) {
-          volley++; const n = progress() > .3 && Math.random() < .55 ? 2 : 1;
+          volley++; const more = WP().more, n = more ? (Math.random() < .35 + progress() * .3 ? 3 : 2) : progress() > .3 && Math.random() < .55 ? 2 : 1;
           for (let i = 0; i < n; i++) {
             const side = Math.random() < .5 ? -1 : 1, gold = Math.random() < .06;
-            plates.push({ volley, x: side < 0 ? -30 : VW + 30, y: rand(400, 470), vx: -side * rand(140, 230) * (1 + progress() * .3), vy: -rand(430, 540), rot: rand(-.4, .4), vr: rand(-3.5, 3.5), w: gold ? 52 : 64, h: gold ? 32 : 38, ad: newAd(gold) });
+            plates.push({ volley, x: side < 0 ? -30 : VW + 30, y: rand(400, 470), vx: -side * rand(140, 230) * (1 + progress() * .3), vy: -rand(430, 540), rot: rand(-.4, .4), vr: rand(-3.5, 3.5), w: gold ? 52 : 64, h: gold ? 32 : 38, hp: WP().plate, flash: 0, ad: newAd(gold) });
           }
-          sfx.pull(); nextLaunch = tc + lerp(1.7, 1.05, progress());
+          sfx.pull(); nextLaunch = tc + lerp(1.7, 1.05, progress()) * (WP().more ? .75 : 1);
         }
-        for (const p of plates) { p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; }
+        for (const p of plates) { p.flash -= dt; p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; }
         plates = plates.filter(p => !p.dead && p.y < VH + 80);
       }
     }
@@ -2113,11 +2200,11 @@ const bb = (() => {
   }
   function finish() {
     phase = 'end'; sfx.ko();
-    const rec = score > (best[level] || 0); if (rec) { best[level] = score; try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (e) {} }
+    const bk = level + weap, rec = score > (best[bk] || 0); if (rec) { best[bk] = score; try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (e) {} }
     setTimeout(() => {
       if (phase !== 'end') return;
       $('bbEndT').textContent = t('bbEnd')(broken);
-      $('bbS').textContent = score; $('bbB').textContent = best[level] || 0;
+      $('bbS').textContent = score; $('bbB').textContent = best[level + weap] || 0;
       $('bbNewRec').hidden = !rec; $('bbNext').hidden = level !== 1;
       $('bbEnd').hidden = false;
     }, 900);
@@ -2179,19 +2266,20 @@ const bb = (() => {
     } else {
       c.fillStyle = '#5e5249'; c.strokeStyle = INK; c.lineWidth = 3;
       for (const x of [6, VW - 34]) { c.beginPath(); rr(c, x, GROUND - 22, 28, 22, 4); c.fill(); c.stroke(); }
-      for (const p of plates) { c.save(); c.translate(p.x, p.y); c.rotate(p.rot); drawAd(c, p.ad, p.w, p.h); c.restore(); }
+      for (const p of plates) { c.save(); c.translate(p.x, p.y); c.rotate(p.rot); drawAd(c, p.ad, p.w, p.h); if (p.flash > 0) { rr(c, -p.w / 2, -p.h / 2, p.w, p.h, 5); c.fillStyle = 'rgba(255,255,255,.7)'; c.fill(); } c.restore(); }
     }
     for (const sh of shards) { c.save(); c.globalAlpha = clamp(sh.life / .4); c.translate(sh.x, sh.y); c.rotate(sh.rot); c.fillStyle = sh.col; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-sh.w / 2, -sh.h / 2); c.lineTo(sh.w / 2, -sh.h / 3); c.lineTo(sh.w / 3, sh.h / 2); c.lineTo(-sh.w / 2, sh.h / 3); c.closePath(); c.fill(); c.stroke(); c.restore(); }
     for (const f of fx) {
       const q = f.t / f.dur;
-      if (f.k === 'flash') { c.fillStyle = `rgba(255,240,150,${1 - q})`; c.beginPath(); c.arc(f.x, f.y, 6 + 18 * q, 0, TAU); c.fill(); c.strokeStyle = `rgba(255,255,255,${1 - q})`; c.lineWidth = 3; c.beginPath(); c.arc(f.x, f.y, 10 + 26 * q, 0, TAU); c.stroke(); }
+      if (f.k === 'flash') { c.fillStyle = `rgba(255,240,150,${1 - q})`; c.beginPath(); c.arc(f.x, f.y, (6 + 18 * q) * f.r, 0, TAU); c.fill(); c.strokeStyle = `rgba(255,255,255,${1 - q})`; c.lineWidth = 3; c.beginPath(); c.arc(f.x, f.y, (10 + 26 * q) * f.r, 0, TAU); c.stroke(); }
+      else if (f.k === 'pellet') { c.fillStyle = `rgba(27,20,16,${1 - q})`; c.beginPath(); c.arc(f.x, f.y, 3, 0, TAU); c.fill(); }
       else if (f.k === 'spark') { c.strokeStyle = `rgba(255,250,240,${1 - q})`; c.lineWidth = 3; c.beginPath(); c.moveTo(f.x, f.y); c.lineTo(f.x - f.vx * .04, f.y - f.vy * .04); c.stroke(); }
       else if (f.k === 'word') bigText(f.txt, f.x, f.y, 30 * (q < .2 ? easeOutBack(q / .2) : 1), '#ffd23f', f.rot, 1 - clamp((q - .7) / .3));
     }
     for (const p of pops) bigText(p.txt, p.x, p.y, 22, p.col, 0, 1 - clamp((p.t - .6) / .3));
 
     /* viseur */
-    if (ptr.on && phase === 'play') { c.strokeStyle = '#fffaf0'; c.lineWidth = 2.5; c.beginPath(); c.arc(ptr.x, ptr.y, 14, 0, TAU); c.moveTo(ptr.x - 22, ptr.y); c.lineTo(ptr.x - 8, ptr.y); c.moveTo(ptr.x + 8, ptr.y); c.lineTo(ptr.x + 22, ptr.y); c.moveTo(ptr.x, ptr.y - 22); c.lineTo(ptr.x, ptr.y - 8); c.moveTo(ptr.x, ptr.y + 8); c.lineTo(ptr.x, ptr.y + 22); c.stroke(); }
+    if (ptr.on && phase === 'play') { c.strokeStyle = '#fffaf0'; c.lineWidth = 2.5; c.beginPath(); c.arc(ptr.x, ptr.y, weap === 'sg' ? 24 : 14, 0, TAU); c.moveTo(ptr.x - 22, ptr.y); c.lineTo(ptr.x - 8, ptr.y); c.moveTo(ptr.x + 8, ptr.y); c.lineTo(ptr.x + 22, ptr.y); c.moveTo(ptr.x, ptr.y - 22); c.lineTo(ptr.x, ptr.y - 8); c.moveTo(ptr.x, ptr.y + 8); c.lineTo(ptr.x, ptr.y + 22); c.stroke(); }
 
     /* barre de temps, score, cartouches */
     c.setTransform(dp * s, 0, 0, dp * s, dp * ox, 0);
@@ -2202,10 +2290,21 @@ const bb = (() => {
       c.textAlign = 'left'; bigText('★ ' + score, 60, 46, 26, '#fffaf0'); bigText(Math.ceil(tl) + ' s', VW - 44, 46, 22, '#fffaf0');
       if (combo >= 4) bigText('COMBO x' + combo, VW / 2, 46, 20, '#ff3d7f');
       c.setTransform(dp * s, 0, 0, dp * s, dp * ox, dp * oy);
-      if (level === 2) for (let i = 0; i < 2; i++) {
-        const x = VW - 46 + i * 20, y = GROUND - 56, full = i < ammo;
-        c.fillStyle = full ? '#ef3e36' : 'rgba(255,255,255,.2)'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); rr(c, x, y, 14, 30, 4); c.fill(); c.stroke();
-        c.fillStyle = full ? '#e0a100' : 'rgba(255,255,255,.15)'; c.beginPath(); c.rect(x, y + 22, 14, 8); c.fill(); c.stroke();
+      const mag = WP().mag, ax = VW - 18, ay = GROUND - 22;
+      if (reloadAt) {
+        const q = 1 - clamp((reloadAt - tc) / WP().reload);
+        rr(c, ax - 90, ay - 16, 90, 12, 4); c.fillStyle = 'rgba(0,0,0,.4)'; c.fill(); rr(c, ax - 90, ay - 16, Math.max(8, 90 * q), 12, 4); c.fillStyle = '#ffd23f'; c.fill();
+        rr(c, ax - 90, ay - 16, 90, 12, 4); c.strokeStyle = INK; c.lineWidth = 2.5; c.stroke();
+      } else if (mag <= 6) {
+        const bw2 = weap === 'sg' ? 14 : 9, bh2 = weap === 'sg' ? 30 : 22;
+        for (let i = 0; i < mag; i++) {
+          const x = ax - (mag - i) * (bw2 + 5), y = ay - bh2, full = i < ammo;
+          c.fillStyle = full ? (weap === 'sg' ? '#ef3e36' : '#e0a100') : 'rgba(255,255,255,.2)'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); rr(c, x, y, bw2, bh2, 4); c.fill(); c.stroke();
+          if (weap === 'sg') { c.fillStyle = full ? '#e0a100' : 'rgba(255,255,255,.15)'; c.beginPath(); c.rect(x, y + bh2 - 8, bw2, 8); c.fill(); c.stroke(); }
+        }
+      } else {
+        rr(c, ax - 90, ay - 16, 90, 12, 4); c.fillStyle = 'rgba(0,0,0,.4)'; c.fill(); rr(c, ax - 90, ay - 16, Math.max(8, 90 * ammo / mag), 12, 4); c.fillStyle = '#e0a100'; c.fill();
+        rr(c, ax - 90, ay - 16, 90, 12, 4); c.strokeStyle = INK; c.lineWidth = 2.5; c.stroke(); bigText(String(ammo), ax - 110, ay - 10, 18, '#fffaf0');
       }
     }
     c.setTransform(dp * s, 0, 0, dp * s, dp * ox, dp * oy);
@@ -2223,8 +2322,15 @@ const bb = (() => {
   /* ----- contrôles et écrans ----- */
   const toV = e => { const r = cvb.getBoundingClientRect(); return { x: (e.clientX - r.left - ox) / s, y: (e.clientY - r.top - oy) / s }; };
   cvb.addEventListener('pointermove', e => { const p = toV(e); ptr.x = p.x; ptr.y = p.y; ptr.on = e.pointerType === 'mouse'; });
-  cvb.addEventListener('pointerdown', e => { sfx.ensure(); const p = toV(e); ptr.x = p.x; ptr.y = p.y; ptr.on = true; shoot(p.x, p.y); });
-  function refresh() { $('bbR1').textContent = `${t('bbBest')} : ${best[1] || 0}`; $('bbR2').textContent = `${t('bbBest')} : ${best[2] || 0}`; }
+  cvb.addEventListener('pointerdown', e => { sfx.ensure(); const p = toV(e); ptr.x = p.x; ptr.y = p.y; ptr.on = true; firing = true; try { cvb.setPointerCapture(e.pointerId); } catch (er) {} tryShoot(); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => cvb.addEventListener(ev, () => { firing = false; }));
+  function refresh() {
+    $('bbR1').textContent = `${t('bbBest')} : ${best[1 + weap] || 0}`; $('bbR2').textContent = `${t('bbBest')} : ${best[2 + weap] || 0}`;
+    document.querySelectorAll('.wep').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.wep === weap)));
+  }
+  document.querySelectorAll('.wep').forEach(b => b.addEventListener('click', () => {
+    sfx.ensure(); weap = b.dataset.wep; try { localStorage.setItem(WKEY, weap); } catch (e) {} sfx[weap](); refresh();
+  }));
   function menu() { phase = 'idle'; boards = []; plates = []; shards = []; fx = []; pops = []; refresh(); $('bbEnd').hidden = true; $('bbMenu').hidden = false; }
   function open(origin) {
     from = origin; show('scr-bb'); menu(); fit();
@@ -2239,7 +2345,7 @@ const bb = (() => {
   $('bbBack').addEventListener('click', close);
   $('bbOpen').addEventListener('click', () => { sfx.ensure(); sfx.click(); open('scr-roster'); });
   $('bbOpenT').addEventListener('click', () => { sfx.ensure(); sfx.click(); open('scr-title'); });
-  return { refresh };
+  return { refresh, open };
 })();
 
 /* ---------- langue ---------- */
@@ -2266,6 +2372,7 @@ function setLang(code) {
   if (!$('scr-roster').hidden) openRoster();
   bb.refresh();
 }
+$('toBB').addEventListener('click', () => { sfx.ensure(); sfx.click(); phase = 'menu'; attacks = []; bb.open('scr-title'); });
 
 applyLang(); buildMoods(); buildEditor(); updateHUD();
 })();
